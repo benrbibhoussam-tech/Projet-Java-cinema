@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéVillage - Films à l'affiche</title>
+  <link rel="stylesheet" href="Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="main-header">
+    <nav class="navbar">
+      <a href="Index.html" class="logo">
+        <img src="profil2.jpeg" alt="Description de l’image" width="100px" height="100px">
+        <span class="logo-text">CinéVillage</span>
+      </a>
+     <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="search.html">Rechercher</a></li>
+    <li><a href="tarif.html">Tarifs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+</ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Films <span class="highlight">Tendances</span></h1>
+        <p class="hero-subtitle">Découvrez notre sélection de films incontournables</p>
+      </div>
+    </section>
+    <section class="movies-section">
+      <div class="container">
+        <div class="movies-grid" id="moviesGrid">
+          <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Chargement des films...</p>
+          </div>
+        </div>
+        <button id="loadMoreBtn" class="load-more-btn" style="display: none;">
+          <span>Charger plus de films</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer class="main-footer">
+  </footer>
+  <script type="module" src="Index.js"></script>
+</body>
+</html>
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+     <img src="profil2.jpeg" alt="Description de l’image" width="65px" height="65px">
+      <span class="footer-logo-text">CinéVillage</span>
+    </div>
+    <p class="footer-desc">Votre cinéma de proximité. Des films pour tous les goûts, une ambiance unique.</p>
+    <div class="footer-links">
+      <a href="Index.html">Accueil</a>
+      <a href="search.html">Rechercher</a>
+      <a href="tarif.html">Tarifs</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 <span>CinéVillage</span> - Tous droits réservés</p>
+    </div>
+  </div>
+</footer>

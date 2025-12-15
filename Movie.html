@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéVillage - Détails</title>
+  <link rel="stylesheet" href="Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="main-header">
+    <nav class="navbar">
+      <a href="Index.html" class="logo">
+        <img src="profil2.jpeg" alt="Description de l’image" width="65px" height="65px">
+        <span class="logo-text">CinéVillage</span>
+      </a>
+      <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="search.html">Rechercher</a></li>
+    <li><a href="tarif.html">Tarifs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+</ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="movie-detail-section">
+      <div class="container">
+        <div class="loading-spinner" id="loadingSpinner">
+          <div class="spinner"></div>
+          <p>Chargement...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;">
+          <h2>Film non trouvé</h2>
+          <a href="search.html" class="btn btn-primary">Retour</a>
+        </div>
+
+        <article class="movie-detail" id="movieDetail" style="display: none;">
+          <div class="movie-detail-grid">
+            <div class="movie-poster-container">
+              <img id="moviePoster" src="" alt="">
+            </div>
+            <div class="movie-info">
+              <h1 id="movieTitle"></h1>
+              <div class="movie-meta">
+                <span id="movieYear"></span>
+                <span id="movieRuntime"></span>
+                <span id="movieRated"></span>
+              </div>
+              <div class="movie-genres" id="movieGenres"></div>
+              
+              <div class="movie-section">
+                <h2>Synopsis</h2>
+                <p id="moviePlot"></p>
+              </div>
+              
+              <div class="movie-section">
+                <h2>Acteurs</h2>
+                <p id="movieActors"></p>
+              </div>
+              
+              <div class="movie-section">
+                <h2>Réalisateur</h2>
+                <p id="movieDirector"></p>
+              </div>
+              
+              <div class="movie-ratings" id="movieRatings"></div>
+              
+              <div class="movie-dvd" id="movieDvd" style="display: none;">
+                <span>📀 Sortie DVD : </span><span id="dvdDate"></span>
+              </div>
+              
+              <div class="movie-actions">
+                <a href="Index.html" class="btn btn-secondary">← Retour</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container"><p>© 2024 CinéVillage</p></div>
+  </footer>
+
+  <script type="module" src="Movie.js"></script>
+</body>
+</html>
+
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="profil2.jpeg" alt="Description de l’image" width="100px" height="100px">
+      <span class="footer-logo-text">CinéVillage</span>
+    </div>
+    <p class="footer-desc">Votre cinéma de proximité. Des films pour tous les goûts, une ambiance unique.</p>
+    <div class="footer-links">
+      <a href="Index.html">Accueil</a>
+      <a href="search.html">Rechercher</a>
+      <a href="tarif.html">Tarifs</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 <span>CinéVillage</span> - Tous droits réservés</p>
+    </div>
+  </div>
+</footer>

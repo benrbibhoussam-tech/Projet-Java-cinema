@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifs - CinéVillage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+             <img src="profil2.jpeg" alt="Description de l’image" width="100px" height="100px">
+        <span class="logo-text">CinéVillage</span>
+                <span class="logo-text">CinéVillage</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="rechercher.html">Rechercher</a></li>
+                <li><a href="tarif.html" class="active">Tarifs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>Nos <span class="highlight">Tarifs</span></h1>
+        <p class="hero-subtitle">Des prix adaptés à tous pour profiter du cinéma</p>
+    </section>
+
+    <main class="tarifs-section">
+        <div class="container">
+            
+            <div class="tarifs-grid">
+                
+                <div class="tarif-card">
+                    <div class="tarif-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tarif-title">Plein Tarif</h3>
+                    <div class="tarif-price">11,50 €</div>
+                    <p class="tarif-description">Tarif standard pour tous</p>
+                </div>
+
+                <div class="tarif-card">
+                    <div class="tarif-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tarif-title">Étudiant</h3>
+                    <div class="tarif-price">8,50 €</div>
+                    <p class="tarif-description">Sur présentation de la carte étudiante</p>
+                </div>
+
+                <div class="tarif-card">
+                    <div class="tarif-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tarif-title">Moins de 14 ans</h3>
+                    <div class="tarif-price">6,50 €</div>
+                    <p class="tarif-description">Pour les enfants de moins de 14 ans</p>
+                </div>
+
+                <div class="tarif-card">
+                    <div class="tarif-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tarif-title">Senior (+60 ans)</h3>
+                    <div class="tarif-price">9,00 €</div>
+                    <p class="tarif-description">Pour les personnes de 60 ans et plus</p>
+                </div>
+
+                <div class="tarif-card">
+                    <div class="tarif-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tarif-title">Demandeur d'emploi</h3>
+                    <div class="tarif-price">7,50 €</div>
+                    <p class="tarif-description">Sur présentation d'un justificatif</p>
+                </div>
+
+                <div class="tarif-card featured">
+                    <div class="tarif-badge">Populaire</div>
+                    <div class="tarif-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tarif-title">Pass Famille</h3>
+                    <div class="tarif-price">32,00 €</div>
+                    <p class="tarif-description">2 adultes + 2 enfants (-14 ans)</p>
+                </div>
+            </div>
+
+            <section class="abonnements-section">
+                <h2 class="section-title">Nos <span class="highlight">Abonnements</span></h2>        
+                <div class="abonnements-grid">
+                    
+                    <div class="abonnement-card">
+                        <div class="abonnement-header">
+                            <h3>Carte 5 Séances</h3>
+                            <div class="abonnement-price">
+                                <span class="price">45 €</span>
+                                <span class="per-seance">soit 9€/séance</span>
+                            </div>
+                        </div>
+                        <ul class="abonnement-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Valable 3 mois
+                            </li><li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Tous les films</li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Non nominatif
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary">En savoir plus</a>
+                    </div>
+
+                    <div class="abonnement-card featured">
+                        <div class="abonnement-badge">Meilleure offre</div>
+                        <div class="abonnement-header">
+                            <h3>Carte 10 Séances</h3>
+                            <div class="abonnement-price">
+                                <span class="price">80 €</span>
+                                <span class="per-seance">soit 8€/séance</span>
+                            </div>
+                        </div>
+                        <ul class="abonnement-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Valable 6 mois
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Tous les films
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Non nominatif</li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                -10% à la buvette</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Souscrire</a>
+                    </div>
+                    <div class="abonnement-card">
+                        <div class="abonnement-header">
+                            <h3>Pass Illimité</h3>
+                            <div class="abonnement-price">
+                                <span class="price">19,90 €</span>
+                                <span class="per-seance">/mois</span></div>
+                        </div>
+                        <ul class="abonnement-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Séances illimitées</li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Engagement 12 mois</li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                Avant-premières
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                -15% à la buvette
+                            </li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-secondary">En savoir plus</a>
+                    </div>
+                </div>
+            </section>
+            <section class="tarifs-info">
+                <div class="info-box">
+                    <div class="info-box-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/>
+                        </svg>
+                    </div>
+                    <div class="info-box-content">
+                        <h4>Bon à savoir</h4>
+                        <p>Majoration de 2€ pour les films en 3D. Les séances du mercredi avant 14h bénéficient d'une réduction de 1€ sur tous les tarifs.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+              <img src="profil2.jpeg" alt="Description de l’image" width="100px" height="100px">
+                <span class="footer-logo-text">CinéVillage</span>
+            </div>
+            <p class="footer-desc">Votre cinéma de proximité. Des films pour tous les goûts, une ambiance unique.</p>
+            <div class="footer-links">
+                <a href="index.html">Accueil</a>
+                <a href="search.html">Rechercher</a>
+                <a href="tarifs.html">Tarifs</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 <span>CinéVillage</span> - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

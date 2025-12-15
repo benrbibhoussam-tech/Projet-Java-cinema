@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéVillage - Rechercher</title>
+  <link rel="stylesheet" href="Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="main-header">
+    <nav class="navbar">
+      <a href="Index.html" class="logo">
+        <img src="profil2.jpeg" alt="Description de l’image" width="65px" height="65px">
+        <span class="logo-text">CinéVillage</span>
+      </a>
+      <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="search.html">Rechercher</a></li>
+    <li><a href="tarif.html">Tarifs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+</ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="search-hero">
+      <div class="container">
+        <h1>Rechercher un <span class="highlight">Film</span></h1>
+        <p class="search-subtitle">Tapez le titre d'un film pour le trouver</p>
+        
+        <div class="search-container">
+          <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Ex: Guardians of the Galaxy, Inception..." autocomplete="off">
+          <div class="search-hint" id="searchHint">Tapez au moins 3 caractères</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="container">
+        <div class="search-status" id="searchStatus"></div>
+        <div class="movies-grid" id="searchResults"></div>
+        <button id="loadMoreBtn" class="load-more-btn" style="display: none;">
+          <span>Charger plus</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container"><p>© 2024 CinéVillage</p></div>
+  </footer>
+
+  <script type="module" src="Search.js"></script>
+</body>
+</html>
+
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="profil2.jpeg" alt="Description de l’image" width="100px" height="100px">
+      <span class="footer-logo-text">CinéVillage</span>
+    </div>
+    <p class="footer-desc">Votre cinéma de proximité. Des films pour tous les goûts, une ambiance unique.</p>
+    <div class="footer-links">
+      <a href="Index.html">Accueil</a>
+      <a href="search.html">Rechercher</a>
+      <a href="tarif.html">Tarifs</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 <span>CinéVillage</span> - Tous droits réservés</p>
+    </div>
+  </div>
+</footer>
