@@ -11,7 +11,6 @@ a { text-decoration: none; color: inherit; }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-/* HEADER */
 .main-header {
   background: rgba(13, 17, 23, 0.95);
   backdrop-filter: blur(10px);
@@ -38,13 +37,11 @@ a { text-decoration: none; color: inherit; }
 .nav-links a { color: #8b949e; font-weight: 500; padding: 8px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
 .nav-links a:hover, .nav-links a.active { color: #f0b429; border-bottom-color: #f0b429; }
 
-/* HERO */
 .hero, .search-hero { padding: 120px 20px 60px; text-align: center; }
 .hero h1, .search-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.5rem; margin-bottom: 15px; }
 .highlight { color: #f0b429; }
 .hero-subtitle, .search-subtitle { color: #8b949e; font-size: 1.1rem; }
 
-/* SEARCH */
 .search-container { max-width: 500px; margin: 30px auto 0; position: relative; }
 .search-container input {
   width: 100%;
@@ -62,11 +59,9 @@ a { text-decoration: none; color: inherit; }
 .search-hint { font-size: 0.85rem; color: #6e7681; margin-top: 10px; }
 .search-status { text-align: center; color: #8b949e; padding: 10px; }
 
-/* GRID */
 .movies-section, .results-section { padding: 20px 0 60px; }
 .movies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 20px; }
 
-/* CARD */
 .movie-card {
   background: #161b22;
   border-radius: 12px;
@@ -83,7 +78,6 @@ a { text-decoration: none; color: inherit; }
 .movie-card-year { background: #21262d; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; color: #8b949e; }
 .movie-card-plot { color: #8b949e; font-size: 0.9rem; margin: 12px 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* BUTTONS */
 .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; }
 .btn-primary { background: #f0b429; color: #0d1117; }
 .btn-primary:hover { background: #d49b20; }
@@ -98,7 +92,6 @@ a { text-decoration: none; color: inherit; }
 }
 .load-more-btn:hover { background: #f0b429; color: #0d1117; }
 
-/* MOVIE DETAIL */
 .movie-detail-section { padding: 100px 20px 60px; }
 .movie-detail-grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
 .movie-poster-container img { width: 100%; border-radius: 12px; }
@@ -118,17 +111,14 @@ a { text-decoration: none; color: inherit; }
 .movie-dvd { background: rgba(240,180,41,0.1); padding: 12px 15px; border-radius: 8px; margin: 15px 0; color: #f0b429; }
 .movie-actions { margin-top: 25px; }
 
-/* LOADING */
 .loading-spinner { grid-column: 1 / -1; text-align: center; padding: 50px; }
 .spinner { width: 40px; height: 40px; border: 3px solid #21262d; border-top-color: #f0b429; border-radius: 50%; margin: 0 auto 15px; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .error-message { text-align: center; padding: 50px; color: #8b949e; }
 .error-message h2 { margin: 15px 0; color: #e6edf3; }
 
-/* FOOTER */
 .main-footer { background: #0d1117; border-top: 1px solid #21262d; padding: 30px; text-align: center; color: #6e7681; }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   .navbar { padding: 12px 20px; }
   .nav-links { gap: 20px; }
@@ -136,7 +126,8 @@ a { text-decoration: none; color: inherit; }
   .movies-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .movie-detail-grid { grid-template-columns: 1fr; }
   .movie-poster-container { max-width: 250px; margin: 0 auto; }
-}/* FOOTER */
+}
+
 .main-footer {
   background: linear-gradient(to top, #0a0c10, #0d1117);
   border-top: 1px solid #21262d;
@@ -215,7 +206,6 @@ a { text-decoration: none; color: inherit; }
 }
 
 .footer-bottom span { color: #f0b429; }
-/* ===== CONTACT PAGE ===== */
 .contact-section { padding: 20px 0 60px; }
 
 .contact-grid {
@@ -257,7 +247,6 @@ a { text-decoration: none; color: inherit; }
 .info-content a:hover { color: #d49b20; }
 .info-link { margin-top: 15px !important; }
 
-/* Hours */
 .hours-table { width: 100%; margin-top: 5px; }
 .hours-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #21262d; }
 .hours-row:last-child { border-bottom: none; }
@@ -265,7 +254,6 @@ a { text-decoration: none; color: inherit; }
 .hours-time { color: #f0b429; font-weight: 600; }
 .hours-note { margin-top: 15px !important; font-size: 0.85rem; color: #6e7681 !important; }
 
-/* Form */
 .form-section {
     background: #161b22;
     border: 1px solid #21262d;
@@ -308,7 +296,6 @@ a { text-decoration: none; color: inherit; }
 .btn-submit { width: 100%; padding: 14px 25px; font-size: 1rem; margin-top: 10px; }
 .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(240, 180, 41, 0.3); }
 
-/* Map */
 .map-section { margin-top: 40px; }
 .map-container {
     background: #161b22;
@@ -338,7 +325,6 @@ a { text-decoration: none; color: inherit; }
     .form-row { grid-template-columns: 1fr; }
     .form-section, .info-card { padding: 20px; }
 }
-/* ===== TARIFS PAGE ===== */
 .tarifs-section { padding: 20px 0 60px; }
 
 .tarifs-grid {
@@ -386,7 +372,6 @@ a { text-decoration: none; color: inherit; }
 .tarif-price { font-size: 2.2rem; font-weight: 700; color: #f0b429; margin-bottom: 10px; }
 .tarif-description { color: #8b949e; font-size: 0.9rem; }
 
-/* Abonnements */
 .abonnements-section { margin-bottom: 60px; }
 .section-title {
     font-family: 'Playfair Display', Georgia, serif;
@@ -441,7 +426,6 @@ a { text-decoration: none; color: inherit; }
 
 .abonnement-card .btn { width: 100%; text-align: center; }
 
-/* Info Box */
 .tarifs-info { margin-top: 20px; }
 .info-box {
     background: rgba(240, 180, 41, 0.1);
@@ -462,7 +446,6 @@ a { text-decoration: none; color: inherit; }
 .info-box-content h4 { color: #f0b429; margin-bottom: 8px; font-size: 1.1rem; }
 .info-box-content p { color: #8b949e; line-height: 1.6; }
 
-/* Responsive Tarifs */
 @media (max-width: 768px) {
     .tarifs-grid { grid-template-columns: 1fr; }
     .abonnements-grid { grid-template-columns: 1fr; }
