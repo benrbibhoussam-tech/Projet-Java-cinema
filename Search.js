@@ -1,20 +1,16 @@
-// Configuration
 const API_KEY = '82727025';
 const API_URL = 'https://www.omdbapi.com/';
 
-// Variables
 let page = 1;
 let searchTerm = '';
 let timer = null;
 
-// Elements
 const input = document.getElementById('searchInput');
 const results = document.getElementById('searchResults');
 const status = document.getElementById('searchStatus');
 const hint = document.getElementById('searchHint');
 const btnMore = document.getElementById('loadMoreBtn');
 
-// Chercher les films
 async function chercher(ajouter) {
     const terme = input.value.trim();
     
@@ -82,7 +78,6 @@ async function chercher(ajouter) {
     }
 }
 
-// Recherche avec délai
 function rechercheDelai() {
     clearTimeout(timer);
     timer = setTimeout(function() {
@@ -90,13 +85,11 @@ function rechercheDelai() {
     }, 400);
 }
 
-// Charger plus
 function chargerPlus() {
     page++;
     chercher(true);
 }
 
-// Events
 input.addEventListener('input', rechercheDelai);
 
 input.addEventListener('keydown', function(e) {
@@ -109,10 +102,8 @@ input.addEventListener('keydown', function(e) {
 
 btnMore.addEventListener('click', chargerPlus);
 
-// Focus au chargement
 input.focus();
 
-// Vérifier URL
 const params = new URLSearchParams(window.location.search);
 const q = params.get('q');
 if (q) {

@@ -1,16 +1,10 @@
-/**
- * Module API pour OMDb
- * Gère tous les appels à l'API OMDb
- */
-
 const API_KEY = '82727025';
 const BASE_URL = 'https://www.omdbapi.com/';
 
 /**
- * Recherche des films par titre
- * @param {string} searchTerm - Le terme de recherche
- * @param {number} page - Le numéro de page (défaut: 1)
- * @returns {Promise<Object>} - Les résultats de recherche
+@param {string} searchTerm
+@param {number} page
+@returns {Promise<Object>}
  */
 export async function searchMovies(searchTerm, page = 1) {
   try {
@@ -39,9 +33,8 @@ export async function searchMovies(searchTerm, page = 1) {
 }
 
 /**
- * Récupère les détails d'un film par son ID IMDb
- * @param {string} imdbId - L'identifiant IMDb du film
- * @returns {Promise<Object>} - Les détails du film
+@param {string} imdbId
+@returns {Promise<Object>}
  */
 export async function getMovieById(imdbId) {
   try {
@@ -66,9 +59,8 @@ export async function getMovieById(imdbId) {
 }
 
 /**
- * Récupère les détails d'un film par son titre
- * @param {string} title - Le titre du film
- * @returns {Promise<Object>} - Les détails du film
+@param {string} title
+@returns {Promise<Object>}
  */
 export async function getMovieByTitle(title) {
   try {
@@ -93,9 +85,8 @@ export async function getMovieByTitle(title) {
 }
 
 /**
- * Formate une date du format anglais (DD Mon YYYY) au format français (jj/mm/aaaa)
- * @param {string} dateStr - La date en format anglais
- * @returns {string} - La date formatée en français
+ * @param {string} dateStr
+ * @returns {string}
  */
 export function formatDateFR(dateStr) {
   if (!dateStr || dateStr === 'N/A') return null;
@@ -117,9 +108,8 @@ export function formatDateFR(dateStr) {
 }
 
 /**
- * Vérifie si l'URL du poster est valide
- * @param {string} posterUrl - L'URL du poster
- * @returns {boolean} - True si l'URL est valide
+@param {string} posterUrl
+@returns {boolean}
  */
 export function isValidPoster(posterUrl) {
   return posterUrl && posterUrl !== 'N/A';

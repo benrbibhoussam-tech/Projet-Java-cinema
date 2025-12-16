@@ -1,4 +1,4 @@
-import { getMovieByTitle, isValidPoster } from './api.js';
+import { getMovieByTitle, isValidPoster } from './Api.js';
 
 const TRENDING_MOVIES = [
   'Dune: Part Two',
