@@ -1,4 +1,4 @@
-import { getMovieByTitle, isValidPoster } from './Api.js';
+import { getMovieByTitle, isValidPoster } from './api.js';
 
 const TRENDING_MOVIES = [
   'Dune: Part Two',
@@ -25,7 +25,7 @@ const loadingSpinner = document.getElementById('loadingSpinner');
 function createMovieCard(movie) {
   const posterHTML = isValidPoster(movie.Poster)
     ? `<img src="${movie.Poster}" alt="Affiche de ${movie.Title}" loading="lazy">`
-    : `<div class="no-poster">🎬</div>`;
+    : `<div class="no-poster"></div>`;
   
   const plot = movie.Plot && movie.Plot !== 'N/A' ? movie.Plot : 'Synopsis non disponible.';
   

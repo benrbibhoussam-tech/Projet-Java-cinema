@@ -1,235 +1,121 @@
-/**
- * Script pour la page de recherche (search.html)
- * Recherche en temps réel avec debounce
- */
-
-import { searchMovies, isValidPoster } from './api.js';
-
-// Variables d'état
-let currentSearchTerm = '';
-let currentPage = 1;
-let totalResults = 0;
-let isLoading = false;
-let debounceTimer = null;
-
 // Configuration
-const DEBOUNCE_DELAY = 400; // ms
-const MIN_SEARCH_LENGTH = 3;
-const RESULTS_PER_PAGE = 10;
+const API_KEY = '82727025';
+const API_URL = 'https://www.omdbapi.com/';
 
-// Éléments DOM
-const searchInput = document.getElementById('searchInput');
-const searchResults = document.getElementById('searchResults');
-const searchStatus = document.getElementById('searchStatus');
-const searchHint = document.getElementById('searchHint');
-const loadMoreBtn = document.getElementById('loadMoreBtn');
+// Variables
+let page = 1;
+let searchTerm = '';
+let timer = null;
 
-/**
- * Crée une carte de film HTML (version simplifiée pour la recherche)
- * @param {Object} movie - Les données du film
- * @returns {string} - Le HTML de la carte
- */
-function createMovieCard(movie) {
-  const posterHTML = isValidPoster(movie.Poster)
-    ? `<img src="${movie.Poster}" alt="Affiche de ${movie.Title}" loading="lazy">`
-    : `<div class="no-poster">🎬</div>`;
-  
-  return `
-    <article class="movie-card">
-      <div class="movie-card-poster">
-        ${posterHTML}
-        <div class="movie-card-overlay"></div>
-      </div>
-      <div class="movie-card-content">
-        <h3 class="movie-card-title">${movie.Title}</h3>
-        <span class="movie-card-year">${movie.Year || 'N/A'}</span>
-        <div class="movie-card-actions">
-          <a href="movie.html?id=${movie.imdbID}" class="btn btn-primary">
-            En savoir plus
-          </a>
-        </div>
-      </div>
-    </article>
-  `;
-}
+// Elements
+const input = document.getElementById('searchInput');
+const results = document.getElementById('searchResults');
+const status = document.getElementById('searchStatus');
+const hint = document.getElementById('searchHint');
+const btnMore = document.getElementById('loadMoreBtn');
 
-/**
- * Affiche le spinner de chargement
- */
-function showLoading() {
-  if (currentPage === 1) {
-    searchResults.innerHTML = `
-      <div class="loading-spinner">
-        <div class="spinner"></div>
-        <p>Recherche en cours...</p>
-      </div>
-    `;
-  }
-  loadMoreBtn.style.display = 'none';
-}
-
-/**
- * Met à jour le statut de la recherche
- * @param {string} message - Le message à afficher
- */
-function updateStatus(message) {
-  searchStatus.textContent = message;
-}
-
-/**
- * Effectue la recherche
- * @param {boolean} append - Si true, ajoute les résultats aux existants
- */
-async function performSearch(append = false) {
-  if (isLoading) return;
-  
-  const searchTerm = searchInput.value.trim();
-  
-  // Vérifier la longueur minimale
-  if (searchTerm.length < MIN_SEARCH_LENGTH) {
-    if (!append) {
-      searchResults.innerHTML = '';
-      updateStatus('');
-      searchHint.style.display = 'block';
-      loadMoreBtn.style.display = 'none';
-    }
-    return;
-  }
-  
-  // Nouvelle recherche si le terme a changé
-  if (searchTerm !== currentSearchTerm) {
-    currentSearchTerm = searchTerm;
-    currentPage = 1;
-    append = false;
-  }
-  
-  isLoading = true;
-  searchHint.style.display = 'none';
-  
-  if (!append) {
-    showLoading();
-  } else {
-    loadMoreBtn.disabled = true;
-    loadMoreBtn.innerHTML = '<span>Chargement...</span>';
-  }
-  
-  try {
-    const result = await searchMovies(currentSearchTerm, currentPage);
+// Chercher les films
+async function chercher(ajouter) {
+    const terme = input.value.trim();
     
-    isLoading = false;
-    
-    if (!result.success) {
-      if (!append) {
-        searchResults.innerHTML = `
-          <div class="error-message">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="M21 21l-4.35-4.35"/>
-            </svg>
-            <h2>Aucun résultat</h2>
-            <p>Aucun film trouvé pour "${currentSearchTerm}"</p>
-          </div>
-        `;
-        updateStatus('');
-      }
-      loadMoreBtn.style.display = 'none';
-      return;
+    if (terme.length < 3) {
+        results.innerHTML = '';
+        status.textContent = '';
+        hint.style.display = 'block';
+        btnMore.style.display = 'none';
+        return;
     }
     
-    totalResults = result.totalResults;
-    
-    // Générer les cartes HTML
-    const cardsHTML = result.movies.map(movie => createMovieCard(movie)).join('');
-    
-    if (append) {
-      // Ajouter aux résultats existants
-      searchResults.insertAdjacentHTML('beforeend', cardsHTML);
-    } else {
-      // Remplacer les résultats
-      searchResults.innerHTML = cardsHTML;
+    if (terme !== searchTerm) {
+        searchTerm = terme;
+        page = 1;
+        ajouter = false;
     }
     
-    // Mettre à jour le statut
-    const displayedCount = searchResults.querySelectorAll('.movie-card').length;
-    updateStatus(`${displayedCount} sur ${totalResults} résultats pour "${currentSearchTerm}"`);
+    hint.style.display = 'none';
     
-    // Afficher/masquer le bouton "Charger plus"
-    if (displayedCount < totalResults) {
-      loadMoreBtn.style.display = 'flex';
-      loadMoreBtn.disabled = false;
-      loadMoreBtn.innerHTML = `
-        <span>Charger plus de résultats</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 5v14M5 12l7 7 7-7"/>
-        </svg>
-      `;
-    } else {
-      loadMoreBtn.style.display = 'none';
+    if (!ajouter) {
+        results.innerHTML = '<div class="loading-spinner"><div class="spinner"></div><p>Recherche...</p></div>';
     }
     
-  } catch (error) {
-    isLoading = false;
-    console.error('Erreur de recherche:', error);
-    
-    if (!append) {
-      searchResults.innerHTML = `
-        <div class="error-message">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 8v4M12 16h.01"/>
-          </svg>
-          <h2>Erreur</h2>
-          <p>Une erreur est survenue. Veuillez réessayer.</p>
-        </div>
-      `;
+    try {
+        const reponse = await fetch(`${API_URL}?apikey=${API_KEY}&s=${searchTerm}&page=${page}`);
+        const data = await reponse.json();
+        
+        if (data.Response === 'False') {
+            results.innerHTML = '<div class="error-message"><h2>Aucun résultat</h2><p>Essayez un autre terme</p></div>';
+            btnMore.style.display = 'none';
+            status.textContent = '';
+            return;
+        }
+        
+        const html = data.Search.map(film => `
+            <article class="movie-card">
+                <div class="movie-card-poster">
+                    ${film.Poster !== 'N/A' 
+                        ? `<img src="${film.Poster}" alt="${film.Title}">` 
+                        : '<div class="no-poster">🎬</div>'}
+                </div>
+                <div class="movie-card-content">
+                    <h3 class="movie-card-title">${film.Title}</h3>
+                    <span class="movie-card-year">${film.Year}</span>
+                    <a href="movie.html?id=${film.imdbID}" class="btn btn-primary">En savoir plus</a>
+                </div>
+            </article>
+        `).join('');
+        
+        if (ajouter) {
+            results.insertAdjacentHTML('beforeend', html);
+        } else {
+            results.innerHTML = html;
+        }
+        
+        const total = parseInt(data.totalResults);
+        const affiche = results.querySelectorAll('.movie-card').length;
+        
+        status.textContent = affiche + ' sur ' + total + ' résultats';
+        btnMore.style.display = affiche < total ? 'flex' : 'none';
+        
+    } catch (err) {
+        results.innerHTML = '<div class="error-message"><h2>Erreur</h2><p>Problème de connexion</p></div>';
+        btnMore.style.display = 'none';
     }
-    loadMoreBtn.style.display = 'none';
-  }
 }
 
-/**
- * Fonction debounce pour la recherche
- */
-function debounceSearch() {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(() => {
-    performSearch(false);
-  }, DEBOUNCE_DELAY);
+// Recherche avec délai
+function rechercheDelai() {
+    clearTimeout(timer);
+    timer = setTimeout(function() {
+        chercher(false);
+    }, 400);
 }
 
-/**
- * Charge plus de résultats
- */
-function loadMore() {
-  currentPage++;
-  performSearch(true);
+// Charger plus
+function chargerPlus() {
+    page++;
+    chercher(true);
 }
 
-// Initialisation
-document.addEventListener('DOMContentLoaded', () => {
-  // Événement de saisie avec debounce
-  searchInput.addEventListener('input', debounceSearch);
-  
-  // Empêcher la soumission du formulaire (pas de rechargement de page)
-  searchInput.addEventListener('keydown', (e) => {
+// Events
+input.addEventListener('input', rechercheDelai);
+
+input.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') {
-      e.preventDefault();
-      clearTimeout(debounceTimer);
-      performSearch(false);
+        e.preventDefault();
+        clearTimeout(timer);
+        chercher(false);
     }
-  });
-  
-  // Charger plus de résultats
-  loadMoreBtn.addEventListener('click', loadMore);
-  
-  // Focus sur le champ de recherche au chargement
-  searchInput.focus();
-  
-  // Vérifier si on a un paramètre de recherche dans l'URL
-  const urlParams = new URLSearchParams(window.location.search);
-  const searchQuery = urlParams.get('q');
-  if (searchQuery) {
-    searchInput.value = searchQuery;
-    performSearch(false);
-  }
 });
+
+btnMore.addEventListener('click', chargerPlus);
+
+// Focus au chargement
+input.focus();
+
+// Vérifier URL
+const params = new URLSearchParams(window.location.search);
+const q = params.get('q');
+if (q) {
+    input.value = q;
+    chercher(false);
+}
